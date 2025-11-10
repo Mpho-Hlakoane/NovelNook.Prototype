@@ -1,0 +1,34 @@
+﻿@page
+@using NovelNook.Prototype.Services
+@using NovelNook.Prototype.Models
+@inject MockDataService Data
+
+<h1>The Novel Nook</h1>
+<input type="text" placeholder="Search by title, author, genre" style="width:60%" />
+<h2>Featured Books</h2>
+<div style="display:flex; gap:20px;">
+    @foreach (var b in Data.GetBooks())
+    {
+        <div style="border:1px solid #ddd; padding:10px; width:200px;">
+            <strong>@b.Title</strong><br />
+            <span>@b.Author</span><br />
+            <span>@b.Genre</span><br />
+            <span>R @b.Price</span><br />
+            @if (b.IsLowStock)
+            {
+                <span style="color:red;">Low stock</span>
+            }
+        </div>
+    }
+</div>
+
+<h2>Upcoming events</h2>
+<ul>
+    @foreach (var e in Data.GetEvents())
+    {
+        <li>
+            <strong>@e.Title</strong> — @e.Date.ToShortDateString()
+            @(e.IsOnline ? "(Live-stream)" : "(In-store)")
+        </li>
+    }
+</ul>

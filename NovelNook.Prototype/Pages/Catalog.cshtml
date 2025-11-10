@@ -1,0 +1,32 @@
+﻿@page
+@using NovelNook.Prototype.Services
+@using NovelNook.Prototype.Models
+@inject MockDataService Data
+@{
+    var books = Data.GetBooks();
+}
+<h1>Catalog</h1>
+<label>Filter by genre:</label>
+<select>
+    <option>All</option>
+    <option>Fiction</option>
+    <option>Non-Fiction</option>
+    <option>Tech</option>
+</select>
+
+<table style="width:100%; border-collapse:collapse;">
+    <tr><th>Title</th><th>Author</th><th>Genre</th><th>Price</th><th>Stock</th></tr>
+    @foreach (var b in books)
+    {
+        <tr style="border-bottom:1px solid #eee;">
+            <td>@b.Title</td>
+            <td>@b.Author</td>
+            <td>@b.Genre</td>
+            <td>R @b.Price</td>
+            <td>@b.StockLevel @if(b.IsLowStock){
+            <span style="color:red;">(Low)</span>
+        }
+</td>
+    </tr>
+        }
+</table>

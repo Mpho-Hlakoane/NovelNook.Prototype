@@ -1,0 +1,27 @@
+﻿@page
+@using NovelNook.Prototype.Services
+@using NovelNook.Prototype.Models
+@inject MockDataService Data
+@{
+    var cart = new List<CartItem> {
+    new() { Book = Data.GetBooks()[0], Quantity = 1 },
+    new() { Book = Data.GetBooks()[1], Quantity = 2 }
+  };
+    var total = cart.Sum(c => c.LineTotal);
+}
+<h1>Checkout</h1>
+<table style="width:100%;">
+    <tr><th>Book</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+    @foreach (var item in cart)
+    {
+        <tr>
+            <td>@item.Book.Title</td>
+            <td>@item.Quantity</td>
+            <td>R @item.Book.Price</td>
+            <td>R @item.LineTotal</td>
+        </tr>
+    }
+</table>
+<h3>Order Total: R @total</h3>
+<button style="padding:10px 20px;">Process Payment</button>
+<p>Receipt will be emailed to the customer.</p>

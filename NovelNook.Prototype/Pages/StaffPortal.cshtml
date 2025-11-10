@@ -1,0 +1,29 @@
+﻿@page
+@using NovelNook.Prototype.Services
+@using NovelNook.Prototype.Models
+@inject MockDataService Data
+
+<h1>Staff Portal</h1>
+
+<h2>Supplier Orders</h2>
+<table style="width:100%;">
+    <tr><th>Supplier</th><th>Contact</th><th>Promotion</th><th>Action</th></tr>
+    @foreach (var s in Data.GetSuppliers())
+    {
+        <tr>
+            <td>@s.Name</td>
+            <td>@s.ContactInfo</td>
+            <td>@s.PromotionNote</td>
+            <td><button>Place Order</button></td>
+        </tr>
+    }
+</table>
+
+<h2>Schedule Event</h2>
+<form>
+    <input type="text" placeholder="Title" /><br />
+    <textarea placeholder="Description"></textarea><br />
+    <input type="date" /><br />
+    <label><input type="checkbox" /> Live-stream</label><br />
+    <button>Create Event</button>
+</form>
